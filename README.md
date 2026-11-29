@@ -4,6 +4,37 @@ An end-to-end, idempotent retail data engineering pipeline that ingests daily po
 
 ---
 
+
+retail-etl-quality-pipeline/
+├── config/
+│   └── settings.py                 # Environment configuration & validation
+├── data/
+│   ├── landing/                    # Incoming POS drop folder
+│   ├── raw/                        # Immutable Bronze layer (YYYY/MM/DD/)
+│   └── quarantine/                 # Rejected records CSV archive
+├── sql/
+│   ├── ddl/
+│   │   └── 01_schema.sql           # Star schema, constraints & audit tables
+│   └── views/
+│       └── 01_vw_retail_sales.sql  # Curated analytical view for Power BI
+├── src/
+│   ├── __init__.py
+│   ├── extract.py                  # Bronze ingestion & SHA-256 verification
+│   ├── quality_engine.py           # Schema, null, domain & dedup checks
+│   ├── transform.py                # Standardization & monetary enrichment
+│   ├── load.py                     # Transactional PostgreSQL upsert loader
+│   └── pipeline.py                 # CLI orchestrator & structured logging
+├── tests/
+│   ├── test_quality_engine.py      # Edge-case & row-conservation unit tests
+│   ├── test_transform.py           # Type casting & calculation tests
+│   └── test_load_idempotency.py    # Duplicate-run idempotency tests
+├── dashboard/
+│   └── retail_analytics.pbix       # Power BI Desktop report
+├── .env.example                    # Template for local environment variables
+├── .gitignore
+├── requirements.txt
+└── README.md
+
 ## Table of Contents
 - [Architecture Overview](#architecture-overview)
 - [Key Engineering Features](#key-engineering-features)
