@@ -2,9 +2,15 @@
 
 An end-to-end, idempotent retail data engineering pipeline that ingests daily point-of-sale (POS) transaction files into an immutable **Bronze** archive, isolates anomalies through a rule-based **Python Data Quality Engine**, loads curated records into a **PostgreSQL Star Schema**, and surfaces business KPIs alongside pipeline health metrics in **Power BI**.
 
+# retail-etl-quality-pipeline
+
+An automated retail ETL pipeline, data quality engine, PostgreSQL star schema, and Power BI reporting solution designed for reliable daily sales ingestion and observability.
+
 ---
 
+## Project Structure
 
+```text
 retail-etl-quality-pipeline/
 ├── config/
 │   └── settings.py                 # Environment configuration & validation
